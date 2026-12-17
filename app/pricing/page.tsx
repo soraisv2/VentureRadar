@@ -32,6 +32,29 @@ export default async function Pricing({
         initial={["monthly", "desktop"].includes(tab || "") ? tab! : "lifetime"}
       />
       <section className="questions">
+        <h2>Pro research credits</h2>
+        <p>
+          Proposed allowances cover competitor reports, change alerts and search
+          rank monitoring. Standard reports would use 300–500 credits. Catalog
+          searches are separate.
+        </p>
+        <details>
+          <summary>How many reports would I get?</summary>
+          <p>
+            Monthly Pro would cover 4–6 standard reports per billing cycle with
+            2,000 credits. The lifetime bundle would include 6,000 credits once,
+            enough for 12–20 reports. Monthly credits would reset each cycle.
+          </p>
+        </details>
+        <details>
+          <summary>Proposed top-ups</summary>
+          <p>
+            500 credits for $10, 1,250 for $25, 2,500 for $50 or 5,000 for $100.
+            These packs are for feedback only and cannot be purchased.
+          </p>
+        </details>
+      </section>
+      <section className="questions">
         <h2>Before you choose</h2>
         {[
           [

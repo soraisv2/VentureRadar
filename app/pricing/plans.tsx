@@ -20,6 +20,8 @@ const cards = [
     summary: "For teams testing several markets in parallel.",
     features: [
       "Unlimited research queries",
+      "2,000 credits each month",
+      "Custom AI workflows and alerts",
       "Revenue and funding research",
       "Company and acquisition indexes",
       "Hosted MCP research connector",
@@ -34,7 +36,8 @@ const cards = [
     summary: "For a first round of customer discovery.",
     features: [
       "20 research queries per day",
-      "Expanded problem database",
+      "Historical search and filters",
+      "Small business listings",
       "Marketplace and app review analysis",
       "Source links and AI ranking",
     ],
@@ -50,6 +53,7 @@ const cards = [
       "20 research queries per day",
       "Desktop and browser clipper",
       "SaaS starter project",
+      "Build guides and AI skill packs",
       "Community research via MCP",
     ],
   },
@@ -61,6 +65,8 @@ const cards = [
     summary: "For repeat founders comparing multiple markets.",
     features: [
       "Everything in Basic",
+      "6,000 credits once",
+      "Custom AI workflows and alerts",
       "Unlimited research queries",
       "Revenue and funding research",
       "Acquisition and company indexes",
@@ -76,7 +82,8 @@ const cards = [
     features: [
       "Mac and Windows · up to 3 devices",
       "Connect your own AI assistant",
-      "App reviews, community and trend research",
+      "App reviews and community research",
+      "Trend and autocomplete analysis",
       "Group complaints and clip evidence",
       "Updates included",
     ],
