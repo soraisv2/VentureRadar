@@ -1,0 +1,418 @@
+@import "tailwindcss";
+:root {
+  color-scheme: dark;
+  --mint: #81efbf;
+  --line: #24312f;
+}
+body {
+  background: #090f10;
+  color: #f5faf9;
+  font:
+    15px "Inter Variable",
+    sans-serif;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+main,
+nav {
+  width: min(1160px, 90%);
+  margin: auto;
+}
+header,
+section {
+  border-bottom: 1px solid var(--line);
+}
+nav,
+.row,
+.actions,
+.links,
+.filters,
+.tools div,
+.foot,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.row,
+footer {
+  justify-content: space-between;
+}
+nav {
+  height: 76px;
+  font-size: 14px;
+}
+a,
+button,
+.badge,
+.float {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+a:hover,
+button:hover,
+.row > button,
+.actions a {
+  color: var(--mint);
+}
+.brand {
+  font-weight: 730;
+  font-size: 21px;
+  letter-spacing: -1px;
+  margin-right: auto;
+}
+.brand svg {
+  color: var(--mint);
+  width: 30px;
+  height: 30px;
+}
+.links {
+  margin: auto;
+  color: #becac9;
+  gap: 32px;
+}
+button[data-slot="button"],
+button.bg-primary {
+  background: var(--mint);
+  color: #082118;
+  font-weight: 630;
+  padding: 0 17px;
+  height: 40px;
+  border-radius: 9px;
+  box-shadow: inset 0 1px #fff4;
+}
+button.bg-primary:hover {
+  background: #adffda;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 53% 47%;
+  align-items: center;
+  padding: 34px 0 48px;
+}
+label {
+  font: 11px monospace;
+  letter-spacing: 1.5px;
+  color: var(--mint);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+i {
+  width: 7px;
+  height: 7px;
+  border-radius: 100%;
+  background: var(--mint);
+  box-shadow: 0 0 12px #49faaa;
+}
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+}
+h1 {
+  font-size: clamp(57px, 6.6vw, 94px);
+  margin: 26px 0;
+}
+h1 > span {
+  color: var(--mint);
+}
+h2 {
+  font-size: 32px;
+  margin: 18px 0;
+}
+h3 {
+  font-size: 20px;
+  letter-spacing: -0.035em;
+  margin: 20px 0 10px;
+}
+p {
+  color: #a9b7b8;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+.hero p {
+  font-size: 18px;
+  max-width: 490px;
+  margin-bottom: 32px;
+}
+.actions button.bg-primary {
+  height: 48px;
+  padding: 0 22px;
+}
+.art {
+  position: relative;
+  background: radial-gradient(
+    closest-side,
+    #10433780,
+    #0a231f70 75%,
+    transparent
+  );
+}
+.art > svg {
+  width: 100%;
+}
+.sweep {
+  transform-origin: center;
+  animation: spin 18s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sweep {
+    animation: none;
+  }
+}
+.float {
+  position: absolute;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  background: #11201fee;
+  border: 1px solid #315447;
+  box-shadow: 0 10px 28px #0006;
+  border-radius: 10px;
+  cursor: default;
+}
+.f0 {
+  top: 21%;
+  right: 1%;
+}
+.f1 {
+  left: 0;
+  top: 42%;
+}
+.f2 {
+  bottom: 22%;
+  right: 6%;
+}
+.f0 svg,
+.c0 {
+  color: var(--mint);
+}
+.f1 svg,
+.c1 {
+  color: #ffb481;
+}
+.f2 svg,
+.c2 {
+  color: #bcadff;
+}
+.c3 {
+  color: #8acbff;
+}
+section {
+  padding: 56px 0;
+}
+#signals {
+  padding-top: 26px;
+}
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+  margin-top: 18px;
+}
+article,
+dialog {
+  background: #101819;
+  border: 1px solid var(--line);
+  padding: 24px;
+  border-radius: 16px;
+}
+article {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+article:has(.badge) {
+  cursor: pointer;
+}
+article:hover {
+  border-color: #467464;
+}
+article p {
+  font-size: 14px;
+  flex: 1;
+}
+article button {
+  text-align: left;
+}
+.badge {
+  font-size: 12px;
+  letter-spacing: 0;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  padding: 6px 9px;
+  border-radius: 7px;
+}
+.foot {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-size: 13px;
+  gap: 8px;
+  color: #9bafad;
+}
+.foot small {
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+small,
+footer {
+  color: #93a5a5;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+footer {
+  padding: 32px 0;
+}
+.filters {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 32px 0 18px;
+}
+.filters button {
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #b7c6c6;
+}
+.filters .active {
+  background: #19392d;
+  color: var(--mint);
+}
+.tools div,
+select,
+form input {
+  padding: 12px;
+  border: 1px solid #334140;
+  background: #101919;
+  border-radius: 9px;
+}
+.tools div {
+  flex: 1;
+  gap: 10px;
+}
+.tools {
+  margin-bottom: 15px;
+}
+input {
+  min-width: 0;
+  width: 100%;
+}
+.tools input {
+  outline: none;
+}
+dialog {
+  margin: auto;
+  width: min(94%, 510px);
+  color: inherit;
+  padding: 0;
+}
+dialog > div {
+  padding: 30px;
+  overflow-wrap: anywhere;
+}
+dialog p {
+  margin-top: 12px;
+}
+dialog::backdrop {
+  background: #010909be;
+  backdrop-filter: blur(6px);
+}
+.close {
+  float: right;
+}
+form {
+  display: grid;
+  gap: 16px;
+}
+@media (max-width: 900px) {
+  .links {
+    display: none;
+  }
+  .grid3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .art {
+    width: min(100%, 460px);
+    margin: 18px auto 0;
+  }
+  .hero {
+    padding-top: 60px;
+  }
+  .hero p {
+    max-width: 590px;
+  }
+}
+@media (max-width: 640px) {
+  .grid3 {
+    grid-template-columns: 1fr;
+  }
+  .brand {
+    font-size: 17px;
+  }
+  .brand svg {
+    width: 22px;
+  }
+  nav {
+    gap: 10px;
+    font-size: 12px;
+  }
+  nav button.bg-primary {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  nav button svg {
+    display: none;
+  }
+  .actions,
+  .tools {
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 13px;
+  }
+  .tools div {
+    flex-basis: 100%;
+  }
+  h2 {
+    font-size: 25px;
+  }
+  h1 {
+    font-size: 14vw;
+  }
+  .row > button {
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .hero p {
+    font-size: 16px;
+  }
+  .float {
+    padding: 7px;
+    font-size: 11px;
+  }
+  .filters button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .hero {
+    padding-bottom: 22px;
+  }
+  footer {
+    flex-wrap: wrap;
+  }
+  .actions button.bg-primary {
+    padding: 0 12px;
+  }
+}
