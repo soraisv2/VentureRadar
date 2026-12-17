@@ -235,93 +235,92 @@ if (env.PRIVATE_NOTES === "yes") {
         comments: 0,
       }),
     );
-  await embed.dispose();
-  process.exit(0);
-}
-const jobs = { GitHub: github, "Hacker News": hacker };
-if (
-  env.REDDIT_APPROVED === "true" &&
-  env.REDDIT_CLIENT_ID &&
-  env.REDDIT_CLIENT_SECRET &&
-  env.REDDIT_USER_AGENT
-)
-  jobs.Reddit = reddit;
-const rows = [],
-  status = { Reddit: "disabled" };
-for (const [source, job] of Object.entries(jobs)) {
-  try {
-    const results = [];
-    for (const x of new Map((await job()).map((x) => [x.url, x])).values()) {
-      const t = clean(x.body);
-      if (
-        t.length < 45 ||
-        !x.title ||
-        /\b(hiring|who wants to be hired|job interview|job search|i built|show hn|my startup|politics|how old|how do you feel|bitcoin|casino|crypto)\b/i.test(
-          x.title,
-        ) ||
-        /\bwho is hiring/i.test(t)
-      )
-        continue;
-      if (
-        source === "GitHub" &&
-        !/willing to pay|manual workaround|switching (to|from)/i.test(t)
-      )
-        continue;
-      if (
-        source === "Hacker News" &&
-        (!/how (do|can|to)|recommend|looking for|alternative|best .* for|tool for|what .* (for |to )|any .* for|workflow/i.test(
-          x.title,
-        ) ||
-          /unemploy|career|\bIDE\b|finding work|i lost|layoff/i.test(x.title))
-      )
-        continue;
-      if (
-        source === "GitHub" &&
-        /\b(APK|unattended|inventory:|bounty|agent task|milestone)\b/i.test(
-          x.title,
+} else {
+  const jobs = { GitHub: github, "Hacker News": hacker };
+  if (
+    env.REDDIT_APPROVED === "true" &&
+    env.REDDIT_CLIENT_ID &&
+    env.REDDIT_CLIENT_SECRET &&
+    env.REDDIT_USER_AGENT
+  )
+    jobs.Reddit = reddit;
+  const rows = [],
+    status = { Reddit: "disabled" };
+  for (const [source, job] of Object.entries(jobs)) {
+    try {
+      const results = [];
+      for (const x of new Map((await job()).map((x) => [x.url, x])).values()) {
+        const t = clean(x.body);
+        if (
+          t.length < 45 ||
+          !x.title ||
+          /\b(hiring|who wants to be hired|job interview|job search|i built|show hn|my startup|politics|how old|how do you feel|bitcoin|casino|crypto)\b/i.test(
+            x.title,
+          ) ||
+          /\bwho is hiring/i.test(t)
         )
-      )
-        continue;
-      if (
-        source !== "GitHub" &&
-        !/alternative|recommend|looking for|workflow|tool[s]?\b|software|manual|automat|how (do|are) you (handle|manage|track|monitor)/i.test(
-          x.title + " " + t,
+          continue;
+        if (
+          source === "GitHub" &&
+          !/willing to pay|manual workaround|switching (to|from)/i.test(t)
         )
-      )
-        continue;
-      const r = await rank(x);
-      if (r.name.length >= 10 && r.score >= 49 && r.need > 0.19)
-        results.push(r);
+          continue;
+        if (
+          source === "Hacker News" &&
+          (!/how (do|can|to)|recommend|looking for|alternative|best .* for|tool for|what .* (for |to )|any .* for|workflow/i.test(
+            x.title,
+          ) ||
+            /unemploy|career|\bIDE\b|finding work|i lost|layoff/i.test(x.title))
+        )
+          continue;
+        if (
+          source === "GitHub" &&
+          /\b(APK|unattended|inventory:|bounty|agent task|milestone)\b/i.test(
+            x.title,
+          )
+        )
+          continue;
+        if (
+          source !== "GitHub" &&
+          !/alternative|recommend|looking for|workflow|tool[s]?\b|software|manual|automat|how (do|are) you (handle|manage|track|monitor)/i.test(
+            x.title + " " + t,
+          )
+        )
+          continue;
+        const r = await rank(x);
+        if (r.name.length >= 10 && r.score >= 49 && r.need > 0.19)
+          results.push(r);
+      }
+      const best = results.sort((a, b) => b.score - a.score).slice(0, 7);
+      status[source] = best.length;
+      rows.push(...best);
+    } catch (e) {
+      console.error(source, e.message);
+      status[source] = "error";
+      process.exitCode = 1;
     }
-    const best = results.sort((a, b) => b.score - a.score).slice(0, 7);
-    status[source] = best.length;
-    rows.push(...best);
-  } catch (e) {
-    console.error(source, e.message);
-    status[source] = "error";
-    process.exitCode = 1;
   }
+  console.log(status);
+  if (env.DB_URL) {
+    const api = env.DB_URL + "/rest/v1/",
+      headers = { apikey: env.DB_KEY };
+    for (const x of await get(api + "signals?score=is.null&limit=100", headers))
+      rows.push(await rank(x));
+    if (env.IMPORT_SECRET)
+      await get(
+        api + "rpc/import_signals",
+        { ...headers, "Content-Type": "application/json" },
+        {
+          method: "POST",
+          body: JSON.stringify({
+            token: env.IMPORT_SECRET,
+            batch: rows,
+            stats: status,
+          }),
+        },
+      );
+  }
+  if (!env.IMPORT_SECRET) await writeFile("sample.json", JSON.stringify(rows));
+  if (env.GITHUB_ACTIONS && !env.IMPORT_SECRET)
+    throw Error("Missing import credentials");
 }
-console.log(status);
-if (env.DB_URL) {
-  const api = env.DB_URL + "/rest/v1/",
-    headers = { apikey: env.DB_KEY };
-  for (const x of await get(api + "signals?score=is.null&limit=100", headers))
-    rows.push(await rank(x));
-  if (env.IMPORT_SECRET)
-    await get(
-      api + "rpc/import_signals",
-      { ...headers, "Content-Type": "application/json" },
-      {
-        method: "POST",
-        body: JSON.stringify({
-          token: env.IMPORT_SECRET,
-          batch: rows,
-          stats: status,
-        }),
-      },
-    );
-}
-if (!env.IMPORT_SECRET) await writeFile("sample.json", JSON.stringify(rows));
-if (env.GITHUB_ACTIONS && !env.IMPORT_SECRET)
-  throw Error("Missing import credentials");
