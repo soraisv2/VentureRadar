@@ -5,6 +5,7 @@ export default async function sitemap() {
     "",
     "/dashboard",
     "/method",
+    "/pricing",
     ...(await data()).filter((x) => x.id < 1000).map((x) => "/ideas/" + x.id),
   ].map((path) => ({ url: site + path }));
 }

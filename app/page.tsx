@@ -53,6 +53,19 @@ export default async function Landing() {
         </p>
         <a href="/method">How the ranking works →</a>
       </section>
+      <section className="studio">
+        <div>
+          <small>VENTURERADAR DESKTOP</small>
+          <h2>Take your shortlist offline.</h2>
+          <p>
+            Group research notes by problem and turn them into an interview
+            brief. Your notes stay on your computer.
+          </p>
+        </div>
+        <a className="outline" href="/pricing?tab=desktop">
+          Try the notebook →
+        </a>
+      </section>
     </>
   );
 }

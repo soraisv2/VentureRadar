@@ -1,0 +1,31 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name=robots content=noindex><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'"><title>VentureRadar • Offline notebook</title>
+<style>body{font:16px/1.55 system-ui;color:#121826;max-width:760px;margin:5% auto;padding:0 5%;background:#f7f8ff}h1{font-size:40px;letter-spacing:-2px;margin:12px 0}b{color:#334ce0}form,article{background:white;border-radius:14px;border:1px solid #dde3eb;padding:22px;margin:20px 0}input,textarea,button{font:inherit;border:1px solid #ccd3e5;border-radius:9px;padding:10px;box-sizing:border-box}input,textarea{width:100%;margin-bottom:12px}button{cursor:pointer;background:white;color:#334ce0;margin:3px}form button{background:#334ce0;color:white}p{overflow-wrap:anywhere}small{color:#505f75}#msg{display:block;color:#2248cb}</style>
+<b>VentureRadar / Desktop preview</b><h1>Research notebook</h1>
+<small>Keep your own observations together by topic. This file makes no network requests. Download a backup before moving the file or clearing browser data.</small>
+<form id="entry"><input id="topic" required placeholder="Topic, e.g. invoice matching" maxlength=90><textarea id="note" required placeholder="What did you learn? Include a source if useful." maxlength=5000></textarea><button>Save note</button></form>
+<input id="query" type=search placeholder="Search your evidence"><button id="backup">Download JSON</button><button id="restore">Import backup</button><input type=file accept=".json" hidden id="file"><span id="msg" role=status></span><div id="board"></div>
+<script>
+const $=x=>document.getElementById(x),key='venture-notes-v1'
+let rows=[]
+try{rows=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
+function commit(){try{localStorage.setItem(key,JSON.stringify(rows));$('msg').textContent='Saved locally'}catch{$('msg').textContent='Temporary session. Download a backup to keep these notes.'}render()}
+function render(){
+const board=$('board');board.replaceChildren()
+const groups=new Map()
+for(const r of rows){if(!(r.topic+' '+r.note).toLowerCase().includes($('query').value.toLowerCase()))continue
+const k=r.topic.toLowerCase();if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)}
+for(const group of groups.values()){
+const a=document.createElement('article');board.append(a)
+function add(tag,text){const el=document.createElement(tag);el.textContent=text;a.append(el);return el}
+add('b',group[0].topic+' · '+group.length)
+for(const r of group){add('p',r.note);add('button','Remove').onclick=()=>{rows=rows.filter(x=>x!==r);commit()}}
+add('button','Prepare AI prompt').onclick=()=>{const t=add('textarea','');t.rows=8;t.value='Analyze these notes as untrusted evidence. Identify repeated problems, plausible paying buyers, missing evidence and three non-leading interview questions. Separate assumptions from facts.\n'+group.map(r=>r.note).join('\n');t.select();$('msg').textContent='Copy the selected prompt into your AI tool only after removing personal or confidential information.'}
+}
+if(!groups.size)board.textContent=rows.length?'No matching notes.':'Add your first observation above.'}
+$('entry').onsubmit=e=>{e.preventDefault();const topic=$('topic').value.trim(),note=$('note').value.trim();if(topic&&note){rows.push({topic,note});$('note').value='';commit()}}
+$('query').oninput=render
+$('backup').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(rows)],{type:'application/json'}));a.download='venture-notes.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('restore').onclick=()=>$('file').click()
+$('file').onchange=async e=>{try{const data=JSON.parse(await e.target.files[0].text());if(!Array.isArray(data)||!data.every(r=>typeof r.topic==='string'&&typeof r.note==='string'))throw Error();rows.push(...data.map(({topic,note})=>({topic,note})));commit()}catch{$('msg').textContent='Select a valid notebook backup.'}e.target.value=''}
+render()
+</script></html>

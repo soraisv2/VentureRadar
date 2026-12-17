@@ -15,13 +15,13 @@ import {
 } from "lucide-react";
 import { db, day, Signal } from "./data";
 import { Button } from "../components/ui/button";
-const State = createContext({
+export const State = createContext({
   saved: [] as number[],
   user: "",
   save: (id: number) => {},
   login: () => {},
 });
-function track(kind: string) {
+export function track(kind: string) {
   void db
     .from("events")
     .insert({ kind })
@@ -93,7 +93,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
     if (!data.session)
       return G("Check your email to confirm, then return to sign in.");
     modal.current?.close();
-    location.assign("/dashboard");
+    if (location.pathname === "/pricing") location.reload();
+    else location.assign("/dashboard");
   }
   return (
     <State.Provider value={{ saved, user, save, login }}>
@@ -106,6 +107,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <a className="desktop" href="/dashboard">
             Explore
           </a>
+          <a href="/pricing">Pricing</a>
           <a className="desktop" href="/method">
             Methodology
           </a>
@@ -135,6 +137,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <main>{children}</main>
       <footer>
         <a href="/">© VentureRadar</a>
+        <a href="/pricing">Pricing</a>
         <a href="/method">Methodology</a>
         <a href="/legal">Legal notice</a>
         <a href="/legal#privacy">Privacy</a>

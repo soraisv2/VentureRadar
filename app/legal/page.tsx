@@ -26,7 +26,12 @@ export default function Legal() {
         Browsing requires no account. If you sign up, your email, authentication
         records and saved opportunity IDs are used to provide your requested
         account and sync bookmarks under the service agreement. They remain
-        until you request deletion. Do not submit sensitive information.
+        until you request deletion. Do not submit sensitive information. If you
+        vote on a plan, we store the selected plan in your account metadata with
+        your consent for product research. Remove your vote on the pricing page
+        at any time. Voting does not authorize marketing. The downloadable
+        notebook processes entries locally. Backups and copied prompts are under
+        your control.
       </p>
       <p>
         We rely on legitimate interests to secure the service, research public
@@ -68,10 +73,12 @@ export default function Legal() {
       <h2 id="terms">Terms of use</h2>
       <p>
         This free preview offers research tools with no paid plan or renewal.
-        Use the service lawfully, protect your credentials and respect
-        third-party rights. Do not bypass access controls, abuse the service or
-        use sources for unsolicited bulk outreach. Accounts may be suspended for
-        abuse. To close an account contact [support email].
+        Displayed USD prices, feature bundles and limits are proposals. No
+        order, subscription or entitlement is created by voting. Use the service
+        lawfully, protect your credentials and respect third-party rights. Do
+        not bypass access controls, abuse the service or use sources for
+        unsolicited bulk outreach. Accounts may be suspended for abuse. To close
+        an account contact [support email].
       </p>
       <p>
         Discussion content belongs to its respective authors. External services
